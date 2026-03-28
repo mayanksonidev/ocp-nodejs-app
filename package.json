@@ -1,0 +1,12 @@
+{
+  "name": "ocp-node-app",
+  "version": "1.0.0",
+  "description": "Nodejs app for OCP Exam Prep",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
