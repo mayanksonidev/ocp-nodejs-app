@@ -14,6 +14,16 @@ app.get('/', (req, res) => {
     `);
 });
 
+app.get('/sample-data', (req, res) => {
+    res.json({
+        status: 'success',
+        data: {
+            message: 'This is a sample JSON response',
+            servedAt: new Date().toISOString()
+        }
+    });
+});
+
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 });
