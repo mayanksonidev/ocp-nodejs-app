@@ -1,0 +1,27 @@
+{{- if .Values.route.enabled -}}
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: {{ include "ocp-node-app.fullname" . }}
+  labels:
+    app.kubernetes.io/name: {{ .Chart.Name }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+{{- with .Values.route.annotations }}
+  annotations:
+{{ toYaml . | indent 4 }}
+{{- end }}
+spec:
+  to:
+    kind: Service
+    name: {{ include "ocp-node-app.fullname" . }}
+  port:
+    targetPort: http
+{{- if .Values.route.host }}
+  host: {{ .Values.route.host }}
+{{- end }}
+  path: {{ .Values.route.path }}
+{{- if .Values.route.tls.enabled }}
+  tls:
+    termination: {{ .Values.route.tls.termination }}
+{{- end }}
+{{- end }}

@@ -1,0 +1,28 @@
+replicaCount: 1
+
+image:
+  repository: image-registry.openshift-image-registry.svc:5000/devel/ocp-nodejs-app@sha256
+  tag: dcba28197f07827608a1427c4e5ae3abfc26e847739afcd3b33228131c106467
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8080
+  targetPort: 8080
+
+route:
+  enabled: true
+  host: ""
+  path: /
+  tls:
+    enabled: false
+    termination: edge
+  annotations: {}
+
+resources:
+  limits:
+    cpu: 250m
+    memory: 256Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
