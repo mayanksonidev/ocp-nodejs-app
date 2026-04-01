@@ -1,0 +1,14 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: say-hello
+spec:
+  params:
+    - name: MESSAGE
+      type: string
+      default: "hello"
+  steps:
+    - name: echo
+      image: registry.access.redhat.com/ubi8/ubi-minimal
+      command: [echo]
+      args: ["$(params.MESSAGE)"]

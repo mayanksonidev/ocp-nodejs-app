@@ -1,0 +1,11 @@
+# pipelinerun.yaml
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  generateName: hello-pipeline-run-
+spec:
+  pipelineRef:
+    name: hello-pipeline
+  params:
+    - name: GREETING
+      value: "pipeline is working!"

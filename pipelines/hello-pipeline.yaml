@@ -1,0 +1,18 @@
+# pipeline.yaml
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: hello-pipeline
+spec:
+  params:
+    - name: GREETING
+      type: string
+      default: "hello from pipeline"
+  tasks:
+    - name: greet
+      taskRef:
+        name: say-hello
+        kind: Task
+      params:
+        - name: MESSAGE
+          value: $(params.GREETING)
